@@ -44,7 +44,7 @@ In Lightning App Builder add **Summit Quote Preview** to a Home or App page, sav
 
 - [Apex](force-app/main/default/classes) contains one class and test per pattern. The examples use unsaved standard records and require no seed data.
 - [LWC](force-app/main/default/lwc) contains 22 reusable JavaScript modules and one exposed quote card. The card composes Facade, Adapter and Strategy.
-- [Nebula](nebula/main/default/classes) contains the optional unlocked-package adapter and integration test.
+- [Nebula](nebula/main/default/classes) implements [ILogger](force-app/main/default/classes/ILogger.cls) for quote logging. [Deploy both directories together](docs/tutorial.md#4-log-through-ilogger-with-nebula) when using Nebula. Core-only installations discard log events.
 - [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) guide future changes.
 
 ## Deployment

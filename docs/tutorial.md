@@ -36,9 +36,11 @@ The busy flag disables inputs and prevents a second request. A successful reques
 npm test -- quotePreview
 ```
 
-## 4. Swap debug logging for Nebula
+## 4. Log through ILogger with Nebula
 
-The core logger writes QUOTE_PREVIEWED to the Apex debug log. PatternFacade resolves NebulaQuoteLog by name at runtime. Only [the vendor adapter](../nebula/main/default/classes/NebulaQuoteLog.cls) knows how to call Logger.info and Logger.saveLog. The [spy test](../force-app/main/default/classes/PatternAdapterTest.cls) counts completions without installing a package.
+[PatternAdapter](../force-app/main/default/classes/PatternAdapter.cls) resolves NebulaQuoteLog by name and exposes it as [ILogger](../force-app/main/default/classes/ILogger.cls). Preview calls `audit.info('QUOTE_PREVIEWED')` without passing prices or customer data. PatternFacade calls `audit.flush()` once at the end of the request. Only [the vendor adapter](../nebula/main/default/classes/NebulaQuoteLog.cls) calls `Logger.info` and `Logger.saveLog`. The [spy test](../force-app/main/default/classes/PatternAdapterTest.cls) verifies the event and flush order.
+
+If the adapter is absent, NullLogger discards events so a clean scratch org can run the card. An installed adapter's errors propagate. When upgrading an org with the old QuoteLog interface, deploy both directories in the same command so the implementation and its callers change together.
 
 For a training org, install the **unlocked** version from [Nebula Logger](https://github.com/jongpie/NebulaLogger#installation). These commands use version 4.19.5. The managed package has a namespace and requires adapting the vendor calls.
 

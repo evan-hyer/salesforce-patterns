@@ -38,7 +38,7 @@ Share one read-only sales policy across callers. Hide construction in Apex and e
 
 ### Adapter
 
-Record a completed quote without exposing customer details. Depend on a small completion port, translate it to a fixed event and flush once. See the optional NebulaQuoteLog for the vendor implementation. In LWC adapt the event to a component callback.
+Record a completed quote without exposing customer details. Inject [ILogger](../force-app/main/default/classes/ILogger.cls), emit QUOTE_PREVIEWED and flush once in the facade. [NebulaQuoteLog](../nebula/main/default/classes/NebulaQuoteLog.cls) translates the two calls to Nebula’s API. In LWC adapt the event to a component callback.
 
 [Apex](../force-app/main/default/classes/PatternAdapter.cls) · [Apex test](../force-app/main/default/classes/PatternAdapterTest.cls) · [LWC](../force-app/main/default/lwc/patternAdapter/patternAdapter.js) · [Jest](../force-app/main/default/lwc/patternAdapter/__tests__/patternAdapter.test.js) · [Pattern reference](https://refactoring.guru/design-patterns/adapter)
 
