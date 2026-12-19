@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.sf/
+.sfdx/
+.env*
+*.key
+*.log
+.vscode/
+*.auth
+.local/

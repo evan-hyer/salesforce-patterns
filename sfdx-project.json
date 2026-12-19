@@ -1,0 +1,14 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    },
+    {
+      "path": "nebula"
+    }
+  ],
+  "name": "salesforce-patterns",
+  "namespace": "",
+  "sourceApiVersion": "64.0"
+}

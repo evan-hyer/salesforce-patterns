@@ -1,0 +1,48 @@
+name: Salesforce lab
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      nebula:
+        description: Include adapter for a sandbox with unlocked Nebula Logger installed
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  jest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: jest
+    environment: summit-training
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @salesforce/cli@2
+      - name: Authenticate to the training sandbox
+        env:
+          AUTH_URL: ${{ secrets.SUMMIT_SFDX_AUTH_URL }}
+        run: |
+          test -n "$AUTH_URL" || { echo "Configure SUMMIT_SFDX_AUTH_URL in summit-training"; exit 1; }
+          printf '%s\n' "$AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias summit
+      - name: Deploy and run local Apex tests
+        env:
+          NEBULA: ${{ inputs.nebula }}
+        run: |
+          sources=(--source-dir force-app)
+          if [[ "$NEBULA" == true ]]; then sources+=(--source-dir nebula); fi
+          sf project deploy start "${sources[@]}" --target-org summit --test-level RunLocalTests --wait 45

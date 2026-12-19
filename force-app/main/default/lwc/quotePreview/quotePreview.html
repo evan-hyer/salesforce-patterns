@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Summit Supply | Quote preview" icon-name="standard:quotes">
+        <div class="slds-p-horizontal_medium">
+            <lightning-input type="number" label="List price (USD)" min="0.01" max="1000000" step="0.01" required value={amount} onchange={change} disabled={busy}></lightning-input>
+            <lightning-input type="checkbox" label="Partner discount (10%)" checked={isPartner} onchange={change} disabled={busy}></lightning-input>
+            <p lwc:if={valid} class="slds-m-vertical_small">Estimate
+                <lightning-formatted-number value={localTotal} format-style="currency" currency-code="USD"></lightning-formatted-number>
+            </p>
+            <lightning-button variant="brand" label="Check price" onclick={calculate} disabled={busy}></lightning-button>
+            <div aria-live="polite" class="slds-m-top_small">
+                <p lwc:if={busy}>Checking price…</p>
+                <p lwc:if={hasResult}>Server total
+                    <lightning-formatted-number data-id="result" value={result} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                </p>
+                <p lwc:if={error} role="alert" class="slds-text-color_error">{error}</p>
+            </div>
+        </div>
+    </lightning-card>
+</template>
