@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "test": "sfdx-lwc-jest -- --runInBand",
-    "format": "prettier --plugin prettier-plugin-apex --write \"{force-app,nebula}/**/*.{cls,js}\""
+    "format": "prettier --plugin prettier-plugin-apex --write \"{force-app,nebula}/**/*.{cls,js}\"",
+    "test:companion": "jest --config testing/jest.config.js --runInBand"
   },
   "devDependencies": {
+    "@evan-hyer/lwc-jest": "0.1.2",
     "@salesforce/sfdx-lwc-jest": "8.0.2",
     "prettier": "^3.5.0",
     "prettier-plugin-apex": "^2.2.0"

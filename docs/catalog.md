@@ -1,5 +1,7 @@
 # Summit Supply pattern lab
 
+[Try the testing lab](testing.md) for paired examples of Facade, Strategy, Adapter, Proxy and Observer behavior.
+
 Each exercise pairs a server implementation with a Lightning service module. Open the tests to see the inputs and expected results. Run a focused Jest case with `npm test -- -t "Factory Method"` or run the corresponding Apex test using the CLI commands in the README.
 
 ## Creational

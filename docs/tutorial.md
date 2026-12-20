@@ -1,5 +1,7 @@
 # Build a partner quote preview
 
+After the walkthrough, [test the quote preview](testing.md) with a pending request, a failed attempt and a successful retry.
+
 A rep wants an immediate estimate and a server check before discussing a discount. The same screen should work in a clean scratch org and a sandbox that uses Nebula Logger. Start with the [setup commands](../README.md#run-locally).
 
 ## 1. Specify the pricing rule

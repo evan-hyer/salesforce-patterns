@@ -6,6 +6,9 @@
     },
     {
       "path": "nebula"
+    },
+    {
+      "path": "testing/main"
     }
   ],
   "name": "salesforce-patterns",

@@ -1,5 +1,7 @@
 # Salesforce design patterns
 
+**[Testing lab](docs/testing.md)** · Compare the native Apex and Jest tests with fluent checks, controlled promises, and a cache spy. The Apex lab is optional.
+
 Summit Supply is a fictional distributor. Its reps price renewals, route discount requests and follow up on support cases. Explore all 22 patterns in the [Refactoring.Guru catalog](https://refactoring.guru/design-patterns/catalog) through original Salesforce examples. Each entry links to an Apex class, an LWC service module and both tests.
 
 **[Build a quote preview](docs/tutorial.md)** · [Browse the examples](docs/catalog.md) · [Run the workflow](.github/workflows/salesforce.yml)
